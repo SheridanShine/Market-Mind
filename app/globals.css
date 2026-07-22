@@ -1,0 +1,322 @@
+@import "tailwindcss";
+
+/*
+  ─────────────────────────────────────────────────────────────
+  AXIS TERMINAL — institutional market desk UI
+  Flat panels, hairline rules, monospace tape, amber command chrome.
+  ─────────────────────────────────────────────────────────────
+*/
+
+@theme {
+  /* ── Surfaces ── */
+  --color-background:   #0a0b0d;   /* desk black */
+  --color-bg-secondary: #0f1114;   /* raised panel */
+  --color-panel:        #111317;   /* card body */
+  --color-panel-raised: #16181d;   /* hovered / nested row */
+  --color-well:         #060708;   /* inset data well */
+
+  /* ── Hairlines ── */
+  --color-border:        #232730;  /* standard rule */
+  --color-border-strong: #313743;  /* emphasized rule */
+  --color-border-faint:  #191c22;  /* barely-there grid */
+
+  /* legacy aliases (components still reference these) */
+  --color-surface:       #111317;
+  --color-surface-hover: #16181d;
+  --color-glass-primary:   #111317;
+  --color-glass-secondary: #0f1114;
+  --color-glass-hover:     #16181d;
+
+  /* ── Type ── */
+  --color-text-primary:   #e6e8ec;  /* labels, headings */
+  --color-text-secondary: #8a909c;  /* secondary meta */
+  --color-text-tertiary:  #565c68;  /* faint captions */
+  --color-text-data:      #f4f6f8;  /* numeric tape — brightest */
+
+  /* ── Command accent (amber) ── */
+  --color-accent:      #ffa62b;
+  --color-accent-dim:  #c77f1c;
+  --color-accent-soft: rgba(255, 166, 43, 0.12);
+  --color-accent-line: rgba(255, 166, 43, 0.32);
+
+  /* ── Market semantics ── */
+  --color-positive:      #26b567;
+  --color-positive-soft: rgba(38, 181, 103, 0.13);
+  --color-positive-line: rgba(38, 181, 103, 0.30);
+  --color-negative:      #f0435a;
+  --color-negative-soft: rgba(240, 67, 90, 0.13);
+  --color-negative-line: rgba(240, 67, 90, 0.30);
+  --color-warning:       #ffb020;
+  --color-warning-soft:  rgba(255, 176, 32, 0.13);
+  --color-warning-line:  rgba(255, 176, 32, 0.30);
+
+  /* ── Radius — terminal is nearly square ── */
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 5px;
+  --radius-xl: 6px;
+  --radius-2xl: 6px;
+  --radius-pill: 3px;
+
+  /* ── Type roles ── */
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", "JetBrains Mono", "Menlo", monospace;
+
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Web fonts ── */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+
+/* ── Base ── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  font-feature-settings: "tnum" 1, "cv05" 1;
+}
+
+/* Faint structural grid — a trading desk, not a glossy app */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--color-border-faint) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-border-faint) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0.35;
+  mask-image: radial-gradient(ellipse 120% 90% at 50% 0%, #000 40%, transparent 100%);
+}
+
+/* Numeric tape helper — every price/figure should read as machine output */
+.tape,
+.mono {
+  font-family: var(--font-mono);
+  font-feature-settings: "tnum" 1;
+  letter-spacing: -0.01em;
+}
+
+/* ── Panels ── */
+.panel {
+  background: var(--color-panel);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+/* legacy compat — old markup used .glass / .glass-card everywhere */
+.glass,
+.glass-card,
+.glass-heavy {
+  background: var(--color-panel);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.glass-interactive {
+  transition:
+    background 0.12s var(--ease-smooth),
+    border-color 0.12s var(--ease-smooth);
+}
+.glass-interactive:hover {
+  background: var(--color-panel-raised);
+  border-color: var(--color-border-strong);
+}
+
+.glass-pill,
+.glass-pill-active {
+  background: var(--color-panel-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+/* Panel header — the labeled bar atop every module */
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 34px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg-secondary);
+  flex-shrink: 0;
+}
+
+.panel-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+/* ── Typography roles ── */
+.text-display {
+  font-family: var(--font-mono);
+  font-size: clamp(1.25rem, 2.4vw, 1.9rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.text-headline {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1.3;
+}
+
+.text-subhead {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.text-caption,
+.section-header {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  color: var(--color-text-tertiary);
+}
+
+/* ── Data chips (delta badges) ── */
+.chip-positive,
+.chip-negative,
+.chip-warning,
+.chip-accent {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  padding: 1px 5px;
+  border-radius: var(--radius-xs);
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border: 1px solid transparent;
+}
+.chip-positive { background: var(--color-positive-soft); color: var(--color-positive); border-color: var(--color-positive-line); }
+.chip-negative { background: var(--color-negative-soft); color: var(--color-negative); border-color: var(--color-negative-line); }
+.chip-warning  { background: var(--color-warning-soft);  color: var(--color-warning);  border-color: var(--color-warning-line); }
+.chip-accent   { background: var(--color-accent-soft);   color: var(--color-accent);   border-color: var(--color-accent-line); }
+
+/* ── Status ticks (square, not glowing orbs) ── */
+.dot-positive,
+.dot-negative,
+.dot-warning {
+  width: 6px; height: 6px;
+  border-radius: 1px;
+  flex-shrink: 0;
+}
+.dot-positive { background: var(--color-positive); }
+.dot-negative { background: var(--color-negative); }
+.dot-warning  { background: var(--color-warning); }
+
+/* Live pulse — a single blinking square, terminal style */
+.live-tick {
+  width: 6px; height: 6px; border-radius: 1px;
+  background: var(--color-positive);
+  animation: blink 1.6s steps(1, end) infinite;
+}
+@keyframes blink { 0%, 60% { opacity: 1; } 61%, 100% { opacity: 0.28; } }
+
+/* ── Scrollbars ── */
+.custom-scrollbar::-webkit-scrollbar { width: 8px; height: 8px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: var(--color-well); }
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 0;
+  border: 2px solid var(--color-well);
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #3d4450; }
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ── Buttons ── */
+.btn-glass {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--color-panel-raised);
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-text-secondary);
+  transition: all 0.12s var(--ease-smooth);
+  cursor: pointer;
+}
+.btn-glass:hover {
+  color: var(--color-text-primary);
+  border-color: var(--color-accent-line);
+  background: var(--color-panel);
+}
+.btn-accent {
+  background: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  color: #17130a;
+  font-weight: 700;
+}
+.btn-accent:hover { background: var(--color-accent-dim); border-color: var(--color-accent-dim); }
+
+/* ── Rules ── */
+.divider { height: 1px; background: var(--color-border); }
+
+/* ── Data table primitives ── */
+.data-row {
+  transition: background 0.1s var(--ease-smooth);
+}
+.data-row:hover { background: var(--color-panel-raised); }
+
+/* Field inputs — terminal command style */
+.field {
+  width: 100%;
+  background: var(--color-well);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  color: var(--color-text-data);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  transition: border-color 0.12s var(--ease-smooth);
+}
+.field:focus { outline: none; border-color: var(--color-accent); }
+.field::placeholder { color: var(--color-text-tertiary); }
+
+/* ── Motion (restrained) ── */
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes row-in  { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+.animate-liquid-in   { animation: fade-in 0.18s var(--ease-smooth) both; }
+.animate-liquid-fade { animation: row-in 0.2s var(--ease-smooth) both; }
+
+@keyframes flash-amber { 0% { background: var(--color-accent-soft); } 100% { background: transparent; } }
+.price-flash { animation: flash-amber 0.5s var(--ease-smooth); }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  .live-tick { animation: none; }
+}
